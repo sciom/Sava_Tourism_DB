@@ -1,0 +1,11 @@
+infrastructure_type,description
+Accommodation_capacity,Smještajni kapaciteti (ležajevi, jedinice)
+Transport_road,Cestovna infrastruktura
+Transport_rail,Željeznička infrastruktura
+Transport_air,Zračne luke i linije
+Transport_water,Luke i riječni promet
+Visitor_centers,Posjetiteljski centri i info točke
+Trails_paths,Pješačke i biciklističke staze
+Cultural_sites,Kulturna baština i atrakcije
+Natural_sites,Prirodne atrakcije i zaštićena područja
+Other,Druga infrastruktura

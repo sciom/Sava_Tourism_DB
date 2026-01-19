@@ -1,0 +1,13 @@
+market_code,market_name,group
+DOMESTIC,Domaći gosti,Domestic
+AT,Austrija,International_EU
+DE,Njemačka,International_EU
+IT,Italija,International_EU
+HU,Mađarska,International_EU
+HR,Hrvatska,International_EU
+SI,Slovenija,International_EU
+BA,Bosna i Hercegovina,International_nonEU
+RS,Srbija,International_nonEU
+ME,Crna Gora,International_nonEU
+Other_EU,Ostale EU zemlje,International_EU
+Other_nonEU,Ostale neeuropske zemlje,International_nonEU

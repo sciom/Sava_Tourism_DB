@@ -1,0 +1,307 @@
+@startuml
+
+' Sava Tourism DB - glavne tablice i view-ovi (ER dijagram)
+'
+' Napomena: Ovo je konceptualni prikaz za potrebe dokumentacije i BI modeliranja.
+'
+hide circle
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+}
+
+' ==============================
+' Lookup tablice
+' ==============================
+
+class countries {
+  + country_code : varchar(2)
+  --
+  country_name : text
+}
+
+class regions {
+  + region_code : text
+  --
+  country_code : varchar(2)
+  region_name : text
+  level       : text
+  notes       : text
+}
+
+class markets {
+  + market_code  : text
+  --
+  market_name    : text
+  market_group   : text
+}
+
+class accommodation_types {
+  + accommodation_type : text
+  --
+  description          : text
+}
+
+class tourism_product_types {
+  + product_type : text
+  --
+  theme          : text
+  description    : text
+}
+
+class infrastructure_types {
+  + infrastructure_type : text
+  --
+  description           : text
+}
+
+class product_lifecycle_stages {
+  + stage_in_lifecycle : text
+  --
+  description          : text
+}
+
+class seasons {
+  + season : text
+  --
+  description : text
+}
+
+' ==============================
+' Raw podaci
+' ==============================
+
+class raw_tourism_data {
+  + id            : bigint
+  --
+  country_code    : varchar(2)
+  year            : int
+  month           : int
+  region          : text
+  nuts_code       : text
+  location_name   : text
+  accommodation_type : text
+  indicator_name  : text
+  unit            : text
+  value           : numeric
+  notes           : text
+}
+
+class raw_infrastructure_data {
+  + id            : bigint
+  --
+  country_code    : varchar(2)
+  year            : int
+  month           : int
+  region          : text
+  nuts_code       : text
+  location_name   : text
+  indicator_name  : text
+  unit            : text
+  value           : numeric
+  notes           : text
+}
+
+class raw_product_data {
+  + id            : bigint
+  --
+  country_code    : varchar(2)
+  year            : int
+  month           : int
+  region          : text
+  nuts_code       : text
+  location_name   : text
+  product_type    : text
+  indicator_name  : text
+  unit            : text
+  value           : numeric
+  notes           : text
+}
+
+' ==============================
+' Procesirani panel podaci
+' ==============================
+
+class accommodation_statistics {
+  + id                 : bigint
+  --
+  country_code         : varchar(2)
+  year                 : int
+  month                : int
+  region               : text
+  nuts_code            : text
+  location_name        : text
+  accommodation_type   : text
+  capacity_beds        : numeric
+  arrivals             : numeric
+  overnight_stays      : numeric
+  occupancy_rate       : numeric
+  purpose_of_stay      : text
+  notes                : text
+}
+
+class visitor_statistics {
+  + id                 : bigint
+  --
+  country_code         : varchar(2)
+  year                 : int
+  month                : int
+  region               : text
+  nuts_code            : text
+  location_name        : text
+  market               : text
+  arrivals             : numeric
+  overnight_stays      : numeric
+  avg_length_of_stay   : numeric
+  season               : text
+  distribution_channel : text
+  notes                : text
+}
+
+class infrastructure_index {
+  + id                 : bigint
+  --
+  country_code         : varchar(2)
+  year                 : int
+  region               : text
+  nuts_code            : text
+  location_name        : text
+  infrastructure_type  : text
+  capacity             : numeric
+  quality_index        : numeric
+  accessibility_index  : numeric
+  seasonality_index    : numeric
+  notes                : text
+}
+
+class tourism_products_overview {
+  + id                 : bigint
+  --
+  country_code         : varchar(2)
+  year                 : int
+  region               : text
+  nuts_code            : text
+  location_name        : text
+  product_type         : text
+  theme                : text
+  stage_in_lifecycle   : text
+  visitors             : numeric
+  revenues             : numeric
+  pricing_category     : text
+  notes                : text
+}
+
+' ==============================
+' Agregatni view-ovi
+' ==============================
+
+class tourism_country_year_mv <<view>> {
+  country_code          : varchar(2)
+  country_name          : text
+  year                  : int
+  total_arrivals        : numeric
+  total_overnight_stays : numeric
+  avg_length_of_stay    : numeric
+  avg_occupancy_rate    : numeric
+  river_visitors        : numeric
+  river_revenues        : numeric
+}
+
+class tourism_region_year_mv <<view>> {
+  country_code          : varchar(2)
+  region_name           : text
+  year                  : int
+  total_arrivals        : numeric
+  total_overnight_stays : numeric
+  avg_length_of_stay    : numeric
+}
+
+class vw_visitor_statistics_enriched <<view>> {
+  id                   : bigint
+  country_code         : varchar(2)
+  country_name         : text
+  year                 : int
+  month                : int
+  region               : text
+  nuts_code            : text
+  region_name          : text
+  location_name        : text
+  market               : text
+  market_name          : text
+  market_group         : text
+  arrivals             : numeric
+  overnight_stays      : numeric
+  avg_length_of_stay   : numeric
+  season               : text
+  distribution_channel : text
+  notes                : text
+}
+
+' ==============================
+' Sava corridor strukture
+' ==============================
+
+class sava_corridor_regions {
+  + region_code : text
+  --
+  region_name   : text
+  country_code  : varchar(2)
+  notes         : text
+}
+
+class sava_corridor_country_year <<view>> {
+  country_code          : varchar(2)
+  country_name          : text
+  year                  : int
+  total_arrivals        : numeric
+  total_overnight_stays : numeric
+  avg_length_of_stay    : numeric
+}
+
+class sava_corridor_region_year <<view>> {
+  country_code          : varchar(2)
+  country_name          : text
+  nuts_code             : text
+  region_name           : text
+  region_level          : text
+  year                  : int
+  total_arrivals        : numeric
+  total_overnight_stays : numeric
+  avg_length_of_stay    : numeric
+}
+
+' ==============================
+' Relacije (najvažnije veze)
+' ==============================
+
+countries "1" -- "*" regions : country_code
+countries "1" -- "*" accommodation_statistics : country_code
+countries "1" -- "*" visitor_statistics : country_code
+countries "1" -- "*" infrastructure_index : country_code
+countries "1" -- "*" tourism_products_overview : country_code
+
+regions "1" -- "*" accommodation_statistics : region_code = nuts_code
+regions "1" -- "*" visitor_statistics : region_code = nuts_code
+regions "1" -- "*" infrastructure_index : region_code = nuts_code
+regions "1" -- "*" tourism_products_overview : region_code = nuts_code
+
+markets "1" -- "*" visitor_statistics : market_code = market
+
+accommodation_types "1" -- "*" accommodation_statistics : accommodation_type
+
+seasons "1" -- "*" visitor_statistics : season
+
+sava_corridor_regions "1" -- "*" saver_corridor_visitor_stats
+sava_corridor_regions "1" -- "*" sava_corridor_country_year
+sava_corridor_regions "1" -- "*" sava_corridor_region_year
+
+' Agregatni view-ovi logički se oslanjaju na visitor_statistics (sumiranja)
+visitor_statistics ..> tourism_country_year_mv : agregacije (country-year)
+visitor_statistics ..> tourism_region_year_mv  : agregacije (region-year)
+visitor_statistics ..> vw_visitor_statistics_enriched : prošireni pogled
+
+visitor_statistics ..> sava_corridor_country_year : corridor agregacije
+visitor_statistics ..> sava_corridor_region_year  : corridor agregacije
+
+@enduml
